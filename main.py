@@ -23,10 +23,14 @@ FORMULA = (
 def main() -> None:
     print(FORMULA)
     # Judge reads /output/entry.txt (sealed gate); keep ./entry.txt too.
+    # Path anchored to this file's own dir: scorer runs with cwd=/ as
+    # user 65534 on a read-only FS, so a bare relative "entry.txt"
+    # would try to write /entry.txt and fail. __file__ dir is writable.
     import os
 
+    here = os.path.dirname(os.path.abspath(__file__))
     os.makedirs("/output", exist_ok=True)
-    for path in ("entry.txt", "/output/entry.txt"):
+    for path in (os.path.join(here, "entry.txt"), "/output/entry.txt"):
         with open(path, "w", encoding="utf-8") as f:
             f.write(FORMULA + "\n")
 
