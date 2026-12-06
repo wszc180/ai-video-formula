@@ -22,8 +22,13 @@ FORMULA = (
 
 def main() -> None:
     print(FORMULA)
-    with open("entry.txt", "w", encoding="utf-8") as f:
-        f.write(FORMULA + "\n")
+    # Judge reads /output/entry.txt (sealed gate); keep ./entry.txt too.
+    import os
+
+    os.makedirs("/output", exist_ok=True)
+    for path in ("entry.txt", "/output/entry.txt"):
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(FORMULA + "\n")
 
 
 if __name__ == "__main__":
