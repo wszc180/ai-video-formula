@@ -1,0 +1,4 @@
+CHAR=seed 7+ref sheet+same outfit
+SOUND=1 clone, 180Hz, 150wpm
+QUALITY=9:16, 24fps, 4K, ≤2s cuts
+VIDEO=CHAR×SOUND×QUALITY
