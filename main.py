@@ -22,17 +22,22 @@ FORMULA = (
 
 def main() -> None:
     print(FORMULA)
-    # Judge reads /output/entry.txt (sealed gate); keep ./entry.txt too.
-    # Path anchored to this file's own dir: scorer runs with cwd=/ as
-    # user 65534 on a read-only FS, so a bare relative "entry.txt"
-    # would try to write /entry.txt and fail. __file__ dir is writable.
+    # Judge reads /output/entry.txt (sealed gate). Also try ./entry.txt
+    # (this file's dir) as a convenience copy — but the scorer runs
+    # with the repo mounted read-only (files 0444, dirs 0555), so that
+    # write MUST be best-effort: a failure must not touch the exit code.
+    # Only /output is writable in the scorer, and only it is judged.
     import os
 
     here = os.path.dirname(os.path.abspath(__file__))
     os.makedirs("/output", exist_ok=True)
-    for path in (os.path.join(here, "entry.txt"), "/output/entry.txt"):
-        with open(path, "w", encoding="utf-8") as f:
+    try:
+        with open(os.path.join(here, "entry.txt"), "w", encoding="utf-8") as f:
             f.write(FORMULA + "\n")
+    except OSError:
+        pass
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(FORMULA + "\n")
 
 
 if __name__ == "__main__":
